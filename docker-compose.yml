@@ -37,7 +37,7 @@ services:
     restart: unless-stopped
 
   nginx:
-    image: nginx:1.31.9-alpine
+    image: nginx:1.31.11-alpine
     volumes:
       # Mounted as default.conf.template so nginx image processes it into conf.d/default.conf,
       # replacing the built-in default server block.

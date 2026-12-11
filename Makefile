@@ -47,7 +47,7 @@ dataset-wg-list:
 
 dataset-wg-remove-all:
 	@export FLY_API_TOKEN=$$(cat dataset/flyio_token_gateway.txt) && \
-	org=$$(flyctl status -j | jq -r '.Organization.Slug') && \
+	org=$$(cd dataset && flyctl status -j | jq -r '.Organization.Slug') && \
 	for name in $$(flyctl wireguard list -j | jq -r '.[].Name'); do \
 		flyctl wireguard remove $$org $$name; \
 	done

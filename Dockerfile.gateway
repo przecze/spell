@@ -10,7 +10,7 @@ COPY frontend/ .
 RUN npm run build
 
 # Stage 2: production gateway — nginx + WireGuard + built frontend
-FROM nginx:alpine
+FROM nginx:1.31.9-alpine
 
 # Bake in WireGuard — no runtime apk installs
 RUN apk add --no-cache wireguard-tools wireguard-go
